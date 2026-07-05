@@ -70,4 +70,11 @@ app.include_router(scans.router)
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="127.0.0.1", port=settings.PORT, reload=True)
+    uvicorn.run(
+        "main:app", 
+        host="127.0.0.1", 
+        port=settings.PORT, 
+        reload=True,
+        # ABSOLUTE FIX: Tells Uvicorn to completely ignore changes inside the cloned repos workspace
+        reload_excludes=["cloned_repos/*", "**/cloned_repos/**"]
+    )
