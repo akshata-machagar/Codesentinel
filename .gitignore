@@ -1,0 +1,13 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Node.js
+frontend/node_modules/
+frontend/.next/
+
+# Environment & Local DB data
+.env
+*.db
+chroma_data/
